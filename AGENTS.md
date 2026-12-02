@@ -314,8 +314,10 @@ Terminal client for Telegram and WhatsApp (`apps` group, from the author's tap
 because it holds proxy credentials. nchat writes its config files through the
 links, in sorted key order, so changes made in the app show up in git. It reads
 them only at start. `ui.conf` sends audio attachments to mpv in the terminal
-and everything else to `open`, and turns on desktop notifications (nchat's
-default `osascript` command). WhatsApp goes through whatsmeow, an unofficial
+and everything else to `open`, and turns on desktop notifications. Its
+`desktop_notify_command` shows only the sender or group (`%1`), never the
+message text (`%2`), which nchat's default `osascript` command includes. Quit
+nchat before editing `ui.conf`: it saves its settings at exit. WhatsApp goes through whatsmeow, an unofficial
 library, which WhatsApp's terms do not allow.
 
 ## Neovide
