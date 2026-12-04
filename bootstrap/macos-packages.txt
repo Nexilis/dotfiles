@@ -87,6 +87,7 @@ dbs         script    drawdb                      # diagram editor, tagged relea
 
 # --- ai-agents --------------------------------------------------------------
 ai-agents   formula   can1357/tap/omp             # oh-my-pi, tryout
+ai-agents   formula   herdr                       # agent multiplexer TUI (herdr.dev)
 
 # --- claude: Claude Code and every file it reads ---------------------------
 # On both Macs. Needs the synced Claude folder (~/Documents/sync/.claude) from
