@@ -180,8 +180,11 @@ configured Mac.
   raise it only to a release at least 7 days old, after that `hc update`
   works. The helper templates live in the synced Claude folder under
   `hc-templates`; `claude-sync-links.sh` links them to
-  `~/.config/herdr-core/templates`. The herdr TUI (formula `herdr`) is not
-  installed: Herdr.app replaced it.
+  `~/.config/herdr-core/templates`. New Herdr terminals start nu, as Ghostty
+  does: `shell` in `herdr-core/config.toml`, which `_link.sh` links as a single
+  file (the folder also holds the templates link). Helpers are unaffected: hc
+  runs a template's command through `sh -c`. The herdr TUI (formula `herdr`)
+  is not installed: Herdr.app replaced it.
 - **A symlinked settings.json survives Claude Code's own writes** (tested
   2026-10-14 with `claude plugin disable`/`enable`: the link stayed and the
   synced file changed).

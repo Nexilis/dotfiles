@@ -16,6 +16,10 @@
 #                                          only single files are linked)
 #   nchat/{ui,key,color}.conf -> ~/.config/nchat/ (macOS only; nested files:
 #                                          the dir also holds sessions and history)
+#   herdr-core/config.toml -> ~/.config/herdr-core/config.toml (macOS only;
+#                                          nested file: the dir also holds the
+#                                          hc templates link from the synced
+#                                          Claude folder)
 #   config/nushell/config.nu -> ~/Library/Application Support/nushell/config.nu
 #                                          (macOS only: nushell's config dir there
 #                                          also holds history and data, so only
@@ -141,6 +145,13 @@ if [ "$(uname)" = Darwin ]; then
       link_one "$REPO/nchat/$f" "$HOME/.config/nchat/$f"
     fi
   done
+fi
+
+# ~/.config/herdr-core also holds the hc templates link that
+# claude-sync-links.sh makes, so link only the config file.
+if [ "$(uname)" = Darwin ] && [ -f "$REPO/herdr-core/config.toml" ]; then
+  mkdir -p "$HOME/.config/herdr-core"
+  link_one "$REPO/herdr-core/config.toml" "$HOME/.config/herdr-core/config.toml"
 fi
 
 # On macOS nushell reads ~/Library/Application Support/nushell, not ~/.config.

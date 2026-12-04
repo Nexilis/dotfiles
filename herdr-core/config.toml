@@ -1,0 +1,3 @@
+# herdr-core (hc): the shell for new terminals in Herdr.app and for recovery
+# shells; the same nu Ghostty starts.
+shell = ["/opt/homebrew/bin/nu"]
