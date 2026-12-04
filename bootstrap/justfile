@@ -51,7 +51,7 @@ langs *ARGS:
 dbs *ARGS:
     bash {{install}} dbs {{ARGS}}
 
-# AI coding agents: omp
+# AI coding agents: omp, Herdr.app, hc
 ai-agents *ARGS:
     bash {{install}} ai-agents {{ARGS}}
 
