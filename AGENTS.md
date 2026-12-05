@@ -235,6 +235,13 @@ differs from the repo unless `--force`, and backs up anything it replaces to
 `<target>.bak.<timestamp>`. Use `--dry-run` to preview. `_config.sh` now just
 delegates to `_link.sh` (it no longer does `rm -rf` + `cp -r`).
 
+Where the live folder also holds state or secrets, only single files are
+linked: `omp/`, `nchat/`, `herdr-core/`, `herdr-app/` (settings and key
+bindings) and `gh/` (`config.yml`; `hosts.yml` holds the token). The map with
+reasons is the header of `_link.sh`. `gh config set` keeps the link (tested
+2026-12-05); Herdr.app's own writes are not tested yet, so rerun
+`_link.sh --dry-run` after changing Herdr settings in the app.
+
 Migration tracked in `tk` ticket `dot-4u09`. All `config/*` and `home/*`
 entries are now symlinked (no skips). App-generated state inside symlinked
 dirs is kept out of git via `.gitignore`. Per-dir reconcile details live in

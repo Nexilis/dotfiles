@@ -20,6 +20,11 @@
 #                                          nested file: the dir also holds the
 #                                          hc templates link from the synced
 #                                          Claude folder)
+#   herdr-app/{settings,keys}.json -> ~/.config/herdr-app/ (macOS only;
+#                                          nested files: the dir also holds the
+#                                          app's state, socket and mods)
+#   gh/config.yml  ->  ~/.config/gh/config.yml (nested file: hosts.yml next to
+#                                          it holds the auth token)
 #   config/nushell/config.nu -> ~/Library/Application Support/nushell/config.nu
 #                                          (macOS only: nushell's config dir there
 #                                          also holds history and data, so only
@@ -152,6 +157,24 @@ fi
 if [ "$(uname)" = Darwin ] && [ -f "$REPO/herdr-core/config.toml" ]; then
   mkdir -p "$HOME/.config/herdr-core"
   link_one "$REPO/herdr-core/config.toml" "$HOME/.config/herdr-core/config.toml"
+fi
+
+# Herdr.app keeps its state, socket and installed mods in ~/.config/herdr-app,
+# so link only the settings and key bindings.
+if [ "$(uname)" = Darwin ]; then
+  for f in settings.json keys.json; do
+    if [ -f "$REPO/herdr-app/$f" ]; then
+      mkdir -p "$HOME/.config/herdr-app"
+      link_one "$REPO/herdr-app/$f" "$HOME/.config/herdr-app/$f"
+    fi
+  done
+fi
+
+# gh keeps the auth token in hosts.yml next to config.yml, so link only the
+# config file.
+if [ -f "$REPO/gh/config.yml" ]; then
+  mkdir -p "$HOME/.config/gh"
+  link_one "$REPO/gh/config.yml" "$HOME/.config/gh/config.yml"
 fi
 
 # On macOS nushell reads ~/Library/Application Support/nushell, not ~/.config.
