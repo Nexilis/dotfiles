@@ -19,7 +19,8 @@ defaults write com.apple.finder AppleShowAllFiles -bool true
 defaults write org.hammerspoon.Hammerspoon MJConfigFile "~/.config/hammerspoon/init.lua"
 
 # Spotlight: the array is the full list of enabled search categories; anything
-# left out is off.
+# left out is off. The Privacy list (folders kept out of the index) lives in a
+# root-only file under /System/Volumes/Data/.Spotlight-V100 and is not set here.
 defaults write com.apple.Spotlight EnabledPreferenceRules -array \
   "Custom.relatedContents" \
   "System.files" \
