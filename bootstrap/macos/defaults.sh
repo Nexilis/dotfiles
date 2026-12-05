@@ -18,5 +18,14 @@ defaults write com.apple.finder AppleShowAllFiles -bool true
 # linked to ~/.config/hammerspoon. Read at launch, so relaunch Hammerspoon.
 defaults write org.hammerspoon.Hammerspoon MJConfigFile "~/.config/hammerspoon/init.lua"
 
-# Not running is fine; launchd starts Finder again on its own.
+# Spotlight: the array is the full list of enabled search categories; anything
+# left out is off.
+defaults write com.apple.Spotlight EnabledPreferenceRules -array \
+  "Custom.relatedContents" \
+  "System.files" \
+  "System.folders" \
+  "System.iphoneApps"
+
+# Not running is fine; launchd starts Finder and Spotlight again on their own.
 killall Finder 2>/dev/null || true
+killall Spotlight 2>/dev/null || true

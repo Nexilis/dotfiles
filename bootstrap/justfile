@@ -75,7 +75,7 @@ media *ARGS:
 work *ARGS:
     bash {{install}} work {{ARGS}}
 
-# Apply macOS settings (hidden files visible) and restart Finder
+# Apply macOS settings (hidden files, Spotlight categories) and restart Finder and Spotlight
 defaults:
     bash macos/defaults.sh
 
