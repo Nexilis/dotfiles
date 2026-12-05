@@ -158,7 +158,7 @@ work        formula   docker                                # docker CLI only, t
 work        formula   docker-compose
 work        script    docker-compose-plugin                 # links compose so `docker compose` works
 work        script    nvim-copilot                          # marker that makes Neovim load Copilot
-work        cask      codex                                 # OpenAI Codex CLI; sign in with the company ChatGPT account
+work        cask      codex                                 # OpenAI Codex CLI; sign in with the company ChatGPT account. `codex app` opens the desktop app; the codex-app cask is deprecated
 
 # --- Rejected: tried and removed, do NOT reinstall --------------------------
 #   shortcat (cask)        does not work with kitty or other terminal apps
